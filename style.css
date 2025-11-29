@@ -18,10 +18,7 @@ body {
   font-family: 'Barlow', sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
 
 .card-wrap {
   width: 100%;
@@ -29,56 +26,52 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;             
+  padding: 32px;
   background: var(--bg);
 }
 
-
 .card {
   width: 100%;
-  background: #ffffff;       
-  box-shadow: 0 10px 30px rgba(10,30,60,0.08); 
+  max-width: 1200px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(10,30,60,0.08);
   border-radius: 6px;
-  overflow: hidden;          
+  overflow: hidden;
   display: flex;
-  min-height: 72vh;          
+  min-height: 72vh;
 }
-
 
 .left {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #EFF6FF; 
-  padding: 30px;
+  position: relative;
+  background-image: url("bg\ \(3\).jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.left img {
-  display: block;
-  width: 100%;
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 80px;
   height: auto;
-  object-fit: cover;
+  z-index: 10;
 }
-
 
 .right {
-  width: 520px;             
+  width: 520px;
   max-width: 45%;
   padding: 56px 56px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   gap: 8px;
 }
 
-
 h1 {
   font-size: 22px;
-  color: var(--text);
   margin: 0 0 6px 0;
   font-weight: 600;
-  color: var(--text);
 }
 
 .subtitle {
@@ -87,12 +80,24 @@ h1 {
   font-size: 14px;
 }
 
-
 .social-buttons {
   display: flex;
   gap: 16px;
   margin-bottom: 22px;
 }
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
 .fb, .in {
   flex: 1;
   padding: 10px 12px;
@@ -102,13 +107,12 @@ h1 {
   border-radius: 4px;
   font-size: 14px;
   transition: transform .12s ease, opacity .12s ease;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.05) inset;
 }
+
 .fb { background-color: var(--fb); }
 .in { background-color: var(--in); }
 .fb:hover, .in:hover { transform: translateY(-2px); opacity: .95; }
 
-/* ---------- Divider ---------- */
 .divider {
   text-align: center;
   color: var(--muted);
@@ -127,7 +131,6 @@ h1 {
 .divider::before { left: 0; transform: translateY(-50%); }
 .divider::after  { right: 0; transform: translateY(-50%); }
 
-/* ---------- Form ---------- */
 form {
   display: flex;
   flex-direction: column;
@@ -145,25 +148,17 @@ input[type="tel"] {
   padding: 10px 12px;
   border: 1px solid var(--input-border);
   border-radius: 4px;
-  color: var(--text);
-  background-color: #fff;
-  outline: none;
   font-size: 14px;
-}
-input::placeholder { color: var(--muted); }
-
-input:focus {
-  border-color: var(--create);
-  box-shadow: 0 0 8px rgba(54,152,251,0.12);
+  background: #fff;
 }
 
-/* ---------- Radio ---------- */
 .label {
   font-weight: 600;
   color: var(--title);
   margin-top: 6px;
   margin-bottom: 6px;
 }
+
 .subtext {
   font-size: 13px;
   color: var(--subtitle);
@@ -175,12 +170,7 @@ input:focus {
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 14px;
-  color: var(--text);
 }
-.radio-group input[type="radio"]{
-  margin-right: 6px;
-}
-
 
 .tooltip {
   background-color: #fff;
@@ -193,7 +183,6 @@ input:focus {
   margin-bottom: 18px;
 }
 
-/* ---------- Terms ---------- */
 .terms {
   font-size: 13px;
   color: var(--muted);
@@ -202,10 +191,9 @@ input:focus {
   gap: 8px;
   margin-bottom: 20px;
 }
-.terms a { color: var(--create); text-decoration: none; }
-.terms a:hover { text-decoration: underline; }
 
-/* ---------- Create Button ---------- */
+.terms a { color: var(--create); }
+
 .create {
   background-color: var(--create);
   color: #fff;
@@ -214,22 +202,17 @@ input:focus {
   border-radius: 4px;
   font-size: 15px;
   cursor: pointer;
-  transition: background .12s ease, transform .12s ease;
   width: 160px;
 }
-.create:hover { transform: translateY(-3px); background-color: #2A7CEB; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .card { flex-direction: column; max-width: 920px; }
-  .left { padding: 20px; }
   .right { width: 100%; max-width: none; padding: 28px; }
 }
 
 @media (max-width: 720px) {
-  .card-wrap { padding: 18px; }        
-  .card { min-height: auto; }
-  .left { display: none; }             
+  .card-wrap { padding: 18px; }
+  .left { display: none; }
   .right { padding: 22px; }
   .input-row { flex-direction: column; }
   .social-buttons { flex-direction: column; }
